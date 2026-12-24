@@ -206,6 +206,34 @@ Console.WriteLine($"IPResponse.Mobile: {ipResponse.Mobile}");
 Console.WriteLine($"IPResponse.Anonymous.IsProxy: {ipResponse.Anonymous.IsProxy}");
 ```
 
+### Max API
+
+The library also supports the [Max API](https://ipinfo.io/developers/max-api), which provides all Plus data plus residential proxy detection. Authentication with your token is required.
+
+```csharp
+// namespace
+using IPinfo;
+using IPinfo.Models;
+
+// initializing IPinfo client for Max API
+string token = "MY_TOKEN";
+IPinfoClientMax client = new IPinfoClientMax.Builder()
+    .AccessToken(token)
+    .Build();
+
+// making API call
+string ip = "8.8.8.8";
+IPResponseMax ipResponse = await client.IPApi.GetDetailsAsync(ip);
+
+// accessing details from response
+Console.WriteLine($"IPResponse.IP: {ipResponse.IP}");
+Console.WriteLine($"IPResponse.Anonymous.IsResProxy: {ipResponse.Anonymous.IsResProxy}");
+Console.WriteLine($"IPResponse.Anonymous.LastSeen: {ipResponse.Anonymous.LastSeen}");
+Console.WriteLine($"IPResponse.Anonymous.PercentDaysSeen: {ipResponse.Anonymous.PercentDaysSeen}");
+```
+
+`LastSeen` and `PercentDaysSeen` are not set for every IP.
+
 ### Residential Proxy API
 
 The library also supports the [Residential Proxy API](https://ipinfo.io/developers/residential-proxy-api), which allows you to check if an IP address is a residential proxy. Authentication with your token is required.
